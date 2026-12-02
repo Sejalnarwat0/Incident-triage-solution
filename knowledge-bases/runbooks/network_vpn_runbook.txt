@@ -1,0 +1,34 @@
+RUNBOOK: Network VPN Outage
+Category: Network
+Severity: High
+
+SYMPTOMS
+- VPN connections fail for one or more users
+- Remote workers cannot connect to corporate network
+- VPN client reports timeout or authentication errors
+- Multiple simultaneous connection failures reported
+
+ROOT CAUSE
+VPN gateway service has become unresponsive or crashed due to connection overload, certificate expiry, or service failure. The VPN gateway daemon stops accepting new connections while existing sessions may also be dropped.
+
+AFFECTED SYSTEMS
+- VPN Gateway Service
+- Remote access infrastructure
+- All remote user sessions
+
+USER IMPACT
+Remote operations team and remote workers are blocked from accessing internal systems. Field engineers and remote staff cannot perform their duties.
+
+RESOLUTION STEPS
+1. Identify the VPN gateway host and confirm the service is unresponsive.
+2. Attempt a graceful restart of the VPN gateway service.
+3. If graceful restart fails, perform a hard restart of the VPN gateway daemon.
+4. Verify the service comes back online and accepts test connections.
+5. Confirm affected users can reconnect successfully.
+6. Monitor for recurrence over the following 30 minutes.
+
+REMEDIATION ACTION
+VPN gateway service restarted
+
+EXPECTED OUTCOME
+VPN gateway service resumes normal operation. Remote users can reconnect. Status: Auto-resolved.

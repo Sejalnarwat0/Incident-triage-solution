@@ -1,0 +1,35 @@
+RUNBOOK: SCADA Application Unavailability
+Category: Application
+Severity: Critical
+
+SYMPTOMS
+- SCADA dashboard does not load in the browser
+- Control room operators receive blank screen or timeout error
+- SCADA web service is not responding to health checks
+- Grid monitoring is unavailable
+
+ROOT CAUSE
+The SCADA web application service has crashed or become unresponsive. This is typically caused by memory exhaustion, an unhandled exception in the web service process, or a failed dependency such as the database connection. The web server process terminates and does not restart automatically.
+
+AFFECTED SYSTEMS
+- SCADA Web Service
+- SCADA Dashboard (control room)
+- Grid monitoring and telemetry display
+
+USER IMPACT
+Control room operators cannot monitor the grid. Real-time telemetry is unavailable. Operations staff cannot observe system state or respond to grid events. This is a Critical severity incident due to the safety and operational implications of losing grid visibility.
+
+RESOLUTION STEPS
+1. Confirm the SCADA web service process is not running.
+2. Check application logs for the most recent error or crash dump.
+3. Clear any stale lock files or temporary state if present.
+4. Restart the SCADA web service process.
+5. Wait for the service to initialise and confirm the health check endpoint responds.
+6. Verify the SCADA dashboard loads in the control room browser.
+7. Confirm telemetry data is flowing and displayed correctly.
+
+REMEDIATION ACTION
+SCADA web service restarted
+
+EXPECTED OUTCOME
+SCADA web service resumes operation. Control room dashboard loads and displays live grid telemetry. Status: Auto-resolved.

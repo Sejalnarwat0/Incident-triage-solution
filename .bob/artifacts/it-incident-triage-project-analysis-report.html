@@ -1,0 +1,362 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>IT Incident Triage — Project Analysis</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;color:#1f2328;background:#fff;margin:0;padding:24px}
+.container{max-width:760px;margin:0 auto}
+h1{font-size:20px;font-weight:700;margin:0 0 4px}
+.meta{color:#57606a;font-size:12px;margin-bottom:24px}
+h2{font-size:15px;font-weight:700;margin:28px 0 10px;border-bottom:1px solid #e5e7eb;padding-bottom:6px}
+h3{font-size:13px;font-weight:700;margin:16px 0 6px}
+h4{font-size:12px;font-weight:700;margin:12px 0 4px;color:#57606a}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px}
+th{background:#f7f8fa;text-align:left;padding:6px 10px;font-weight:600;border:1px solid #e5e7eb}
+td{padding:6px 10px;border:1px solid #e5e7eb;vertical-align:top}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat-card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px;text-align:center}
+.stat-card .num{font-size:24px;font-weight:700;color:#3b82d4}
+.stat-card .lbl{font-size:11px;color:#57606a;margin-top:2px}
+.agent-row{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:12px;margin-bottom:10px}
+.agent-row .agent-title{font-weight:700;font-size:13px;margin-bottom:2px}
+.agent-row .agent-sub{font-size:11px;color:#57606a;margin-bottom:8px}
+.agent-row .agent-body{font-size:12px}
+.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:600;margin:1px}
+.b-blue{background:#dbeafe;color:#1d4ed8}
+.b-green{background:#dcfce7;color:#15803d}
+.b-yellow{background:#fef9c3;color:#a16207}
+.b-red{background:#fee2e2;color:#b91c1c}
+.b-gray{background:#f1f5f9;color:#475569}
+.check{margin:2px 0;font-size:12px}
+.pass::before{content:"✅ ";} .warn::before{content:"⚠️ ";} .fail::before{content:"🔴 ";}
+.tool-card{border:1px solid #e5e7eb;border-radius:6px;margin-bottom:12px;overflow:hidden}
+.tool-card .tool-header{background:#fef9c3;padding:8px 12px;font-weight:700;font-size:13px;border-bottom:1px solid #e5e7eb}
+.tool-card .tool-body{padding:10px 12px;font-size:12px}
+.flow-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;padding:8px;background:#f7f8fa;border-radius:4px;border:1px solid #e5e7eb}
+.flow-step .step-num{background:#3b82d4;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.flow-step .step-body{font-size:12px}
+.flow-step .step-agent{font-weight:700}
+.ap-row{display:flex;gap:8px;align-items:flex-start;margin:3px 0;font-size:12px}
+.ap-row .ap-num{font-weight:700;min-width:28px;color:#57606a}
+.section{margin-bottom:28px}
+.arch-desc{font-size:12px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:12px;margin-bottom:12px}
+.arch-desc pre{margin:0;font-family:monospace;font-size:11px;white-space:pre-wrap;color:#1f2328}
+.kb-card{border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.kb-card .kb-header{background:#e8f5e9;padding:8px 12px;font-weight:700;font-size:13px;border-bottom:1px solid #e5e7eb}
+.kb-card .kb-body{padding:10px 12px;font-size:12px}
+.nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.nav a{padding:5px 12px;border-radius:4px;background:#f7f8fa;border:1px solid #e5e7eb;color:#1f2328;text-decoration:none;font-size:12px;font-weight:600}
+.part-header{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:13px;font-weight:700;color:#1f2328;border-left:4px solid #3b82d4}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:center;font-size:11px;color:#57606a}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>IT Incident Triage — Project Analysis Report</h1>
+<div class="meta">Project: incident-triage-wxo-agents  ·  Analyzed: 2026-11-30  ·  Environment: au-syd-100bcff1 (IBM Cloud)</div>
+
+<div class="nav">
+  <a href="#overview">Part 1: Solution Overview</a>
+  <a href="#agents">Part 2: Agent Analysis</a>
+  <a href="#tools">Part 3: Tools &amp; Components</a>
+  <a href="#antipattern">Anti-Pattern Check</a>
+</div>
+
+
+<div id="overview">
+<div class="part-header">Part 1 — Solution Overview</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="num">5</div><div class="lbl">Agents</div></div>
+  <div class="stat-card"><div class="num">3</div><div class="lbl">Tools</div></div>
+  <div class="stat-card"><div class="num">1</div><div class="lbl">Knowledge Base</div></div>
+  <div class="stat-card"><div class="num">0</div><div class="lbl">Connections</div></div>
+</div>
+
+<h2>Solution Purpose</h2>
+<p style="font-size:13px">Automates the full IT incident lifecycle — free-text submission → classification → runbook lookup → remediation → resolution summary — with zero manual intervention. Replaces a 5-person human triage team with 5 specialist agents that mirror the same role boundaries and accountability model.</p>
+
+<h2>Architecture — Text Representation</h2>
+<div class="arch-desc"><pre>
+  User (IT Staff / Operations)
+      ↕  free-text incident + resolution summary
+  incident_triage_coordinator  (entry/exit agent)
+      ↓  invokes with incident_description
+  incident_triage_orchestration  (@flow — 4 steps, sequential)
+      ├─ Step 1 → first_responder       → create_support_ticket (Python tool)
+      ├─ Step 2 → runbook_specialist    → incident_runbooks (Knowledge Base)
+      ├─ Step 3 → remediation_engineer  → execute_remediation_action (Python tool)
+      └─ Step 4 → summary_specialist    (no tools — pure synthesis)
+</pre></div>
+
+<h2>Key Design Decisions</h2>
+<table>
+<thead><tr><th>Decision</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td><code>@flow</code> for orchestration</td><td>Triage steps are fixed and sequential — deterministic flow, not LLM routing</td></tr>
+<tr><td>5 separate specialist agents</td><td>Mirrors human role model; preserves accountability and traceability per step</td></tr>
+<tr><td>Typed Pydantic schemas + map_input</td><td>Explicit data wiring — no hidden state, no implicit context passing</td></tr>
+<tr><td>suppress_agent_summarization=True</td><td>Flow output bypasses coordinator LLM — no double-formatting of summary</td></tr>
+<tr><td>Mock tools for demo</td><td>No real ITSM/infrastructure connections — all system calls simulated</td></tr>
+</tbody>
+</table>
+
+<h2>Project File Structure</h2>
+<table>
+<thead><tr><th>Directory</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>agents/</code></td><td>5 YAML files: incident_triage_coordinator, first_responder, runbook_specialist, remediation_engineer, summary_specialist</td></tr>
+<tr><td><code>tools/</code></td><td>3 Python files: create_support_ticket.py, execute_remediation_action.py, incident_triage_orchestration.py (@flow)</td></tr>
+<tr><td><code>knowledge-bases/</code></td><td>1 KB spec (incident_runbooks.yaml) + 3 runbook .txt files</td></tr>
+<tr><td><code>connections/</code></td><td>Empty — no connections (mocked demo)</td></tr>
+<tr><td><code>scripts/</code></td><td>import-all.sh, delete-all.sh</td></tr>
+<tr><td><code>docs/</code></td><td>BRD, SOP, solution overview, agent analysis, tools analysis</td></tr>
+</tbody>
+</table>
+
+<h2>Demo Scenarios (All Tested ✅)</h2>
+<table>
+<thead><tr><th>Scenario</th><th>Input</th><th>Expected Category/Severity</th><th>Expected Action</th></tr></thead>
+<tbody>
+<tr><td>A — Network</td><td>"VPN connection failed for multiple users. Network. Remote operations team is blocked."</td><td>Network / High</td><td>VPN gateway restarted</td></tr>
+<tr><td>B — Application</td><td>"SCADA dashboard not loading. SCADA. Control room cannot monitor grid."</td><td>Application / Critical</td><td>SCADA web service restarted</td></tr>
+<tr><td>C — Access</td><td>"User cannot access billing system. Billing. Unable to process payments."</td><td>Access / High</td><td>User account unlocked</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div id="agents">
+<div class="part-header">Part 2 — Agent Analysis</div>
+
+
+<div class="agent-row">
+<div class="agent-title">incident_triage_coordinator</div>
+<div class="agent-sub">native · react_core · 10 instruction lines · Tool: incident_triage_orchestration (flow)</div>
+<div class="agent-body">
+<strong>Role:</strong> User-facing entry and exit point. Receives free-text incident, invokes the orchestration flow, presents the final summary to the user.<br />
+<strong>Starter prompts:</strong> 3 (one per demo scenario) · <strong>Welcome message:</strong> "IT Incident Triage — Automated Support"
+<div style="margin-top:8px">
+  <span class="badge b-green">D1 Task 5/5</span>
+  <span class="badge b-green">D2 Scope 5/5</span>
+  <span class="badge b-green">D3 Grounding 5/5</span>
+  <span class="badge b-blue">D4 Followability 4/5</span>
+  <span class="badge b-green">D5 State 5/5</span>
+  <span class="badge b-green">Overall 4.8/5</span>
+</div>
+<div style="margin-top:6px"><span style="color:#d97706;font-weight:600">⚠ Gap:</span> No error handler if the flow fails or returns empty output.</div>
+</div>
+</div>
+
+
+<div class="agent-row">
+<div class="agent-title">first_responder</div>
+<div class="agent-sub">native · react_core · 22 instruction lines · Tool: create_support_ticket</div>
+<div class="agent-body">
+<strong>Role:</strong> Fulfils BR-01 + BR-02. Classifies incident (category: Network/Application/Access/Infrastructure, severity: Critical/High/Medium/Low with explicit rubric), identifies affected system and user impact, calls create_support_ticket.<br />
+<strong>Outputs:</strong> category, severity, affected_system, user_impact, ticket_id, ticket_url
+<div style="margin-top:8px">
+  <span class="badge b-green">D1 Task 5/5</span>
+  <span class="badge b-green">D2 Scope 5/5</span>
+  <span class="badge b-blue">D3 Grounding 4/5</span>
+  <span class="badge b-green">D4 Followability 5/5</span>
+  <span class="badge b-green">D5 State 5/5</span>
+  <span class="badge b-green">Overall 4.8/5</span>
+</div>
+<div style="margin-top:6px"><span style="color:#57606a">Advisory:</span> "four fields plus incident_description" should read "five fields". No fallback for ambiguous category.</div>
+</div>
+</div>
+
+
+<div class="agent-row">
+<div class="agent-title">runbook_specialist</div>
+<div class="agent-sub">native · react_core · 15 instruction lines · KB: incident_runbooks</div>
+<div class="agent-body">
+<strong>Role:</strong> Fulfils BR-03. Searches incident_runbooks KB using incident_description + category + severity. Extracts root_cause, resolution_steps (list), remediation_action.<br />
+<strong>KB status:</strong> Ready · 3 documents · 4.5 KB total
+<div style="margin-top:8px">
+  <span class="badge b-green">D1 Task 5/5</span>
+  <span class="badge b-blue">D2 Scope 4/5</span>
+  <span class="badge b-blue">D3 Grounding 4/5</span>
+  <span class="badge b-green">D4 Followability 5/5</span>
+  <span class="badge b-green">D5 State 5/5</span>
+  <span class="badge b-green">Overall 4.6/5</span>
+</div>
+<div style="margin-top:6px"><span style="color:#d97706;font-weight:600">⚠ Gap (Medium):</span> No fallback when KB returns no match — will hallucinate root_cause for unknown incidents.</div>
+</div>
+</div>
+
+
+<div class="agent-row">
+<div class="agent-title">remediation_engineer</div>
+<div class="agent-sub">native · react_core · 11 instruction lines · Tool: execute_remediation_action</div>
+<div class="agent-body">
+<strong>Role:</strong> Fulfils BR-04. Calls execute_remediation_action with the exact remediation_action string. Returns status and confirmation. Simplest and most precisely specified agent in the set.<br />
+<strong>Tool match:</strong> Perfect 1:1 — 1 parameter, exact name match in instructions.
+<div style="margin-top:8px">
+  <span class="badge b-green">D1 Task 5/5</span>
+  <span class="badge b-green">D2 Scope 5/5</span>
+  <span class="badge b-green">D3 Grounding 5/5</span>
+  <span class="badge b-green">D4 Followability 5/5</span>
+  <span class="badge b-green">D5 State 5/5</span>
+  <span class="badge b-green">Overall 5.0/5 ⭐</span>
+</div>
+<div style="margin-top:6px"><span style="color:#57606a">No findings. Template-quality single-tool agent.</span></div>
+</div>
+</div>
+
+
+<div class="agent-row">
+<div class="agent-title">summary_specialist</div>
+<div class="agent-sub">native · react_core · 15 instruction lines · No tools, no KB — pure synthesis</div>
+<div class="agent-body">
+<strong>Role:</strong> Fulfils BR-05 + BR-06. Receives 8 structured fields from prior steps via map_input. Compiles all into a plain-language 9-field resolution report (Ticket ID, URL, Category, Severity, Affected System, Root Cause, Action Taken, Status, Explanation).<br />
+<div style="margin-top:8px">
+  <span class="badge b-green">D1 Task 5/5</span>
+  <span class="badge b-green">D2 Scope 5/5</span>
+  <span class="badge b-green">D3 Grounding 5/5</span>
+  <span class="badge b-blue">D4 Followability 4/5</span>
+  <span class="badge b-blue">D5 State 4/5</span>
+  <span class="badge b-green">Overall 4.6/5</span>
+</div>
+<div style="margin-top:6px"><span style="color:#57606a">Advisory:</span> 9-field checklist risk (LLM may omit a field). No guard for empty upstream fields. structured_output recommended for production.</div>
+</div>
+</div>
+</div>
+
+
+<div id="tools">
+<div class="part-header">Part 3 — Tools &amp; Components</div>
+
+<h2>Python Tools</h2>
+
+<div class="tool-card">
+<div class="tool-header">create_support_ticket  <span class="badge b-gray">Python Tool</span> <span class="badge b-yellow">WRITE_ONLY</span></div>
+<div class="tool-body">
+<strong>File:</strong> tools/create_support_ticket.py  ·  <strong>Used by:</strong> first_responder<br />
+<strong>Purpose:</strong> Generates a mock support ticket ID (<code>TKT-&lt;HEX&gt;</code>) and URL. No real ITSM system connected.<br /><br />
+<table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>incident_description</td><td>str</td><td>Original free-text incident description</td></tr>
+<tr><td>affected_system</td><td>str</td><td>System or service affected</td></tr>
+<tr><td>user_impact</td><td>str</td><td>How users are affected</td></tr>
+<tr><td>category</td><td>str</td><td>Network / Application / Access / Infrastructure</td></tr>
+<tr><td>severity</td><td>str</td><td>Critical / High / Medium / Low</td></tr>
+</tbody>
+</table>
+<strong>Returns:</strong> <code>SupportTicket(ticket_id: str, ticket_url: str)</code><br />
+<span class="badge b-red">🔴 Demo-grade</span> — requires real ITSM integration for production. Not idempotent (each call generates a unique ID).
+</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-header">execute_remediation_action  <span class="badge b-gray">Python Tool</span> <span class="badge b-yellow">WRITE_ONLY</span></div>
+<div class="tool-body">
+<strong>File:</strong> tools/execute_remediation_action.py  ·  <strong>Used by:</strong> remediation_engineer<br />
+<strong>Purpose:</strong> Simulates execution of a remediation action. Always returns <code>status: "Auto-resolved"</code>. No real infrastructure calls made.<br /><br />
+<table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>remediation_action</td><td>str</td><td>The specific remediation action to execute</td></tr>
+</tbody>
+</table>
+<strong>Returns:</strong> <code>RemediationResult(status: str, confirmation: str)</code><br />
+<span class="badge b-red">🔴 Demo-grade</span> — requires real infrastructure API integration for production. Idempotent (same input = same mock output).
+</div>
+</div>
+
+<h2>Flow Tool</h2>
+
+<div class="tool-card">
+<div class="tool-header">incident_triage_orchestration  <span class="badge b-gray">@flow</span></div>
+<div class="tool-body">
+<strong>File:</strong> tools/incident_triage_orchestration.py  ·  <strong>Used by:</strong> incident_triage_coordinator<br />
+<strong>Input:</strong> <code>TriageInput(incident_description: str)</code>  ·  <strong>suppress_agent_summarization:</strong> True<br /><br />
+
+<div class="flow-step">
+  <div class="step-num">1</div>
+  <div class="step-body"><span class="step-agent">first_responder_step</span> → agent: first_responder<br />In: incident_description → Out: category, severity, affected_system, user_impact, ticket_id, ticket_url (typed: FirstResponderOutput)</div>
+</div>
+<div class="flow-step">
+  <div class="step-num">2</div>
+  <div class="step-body"><span class="step-agent">runbook_specialist_step</span> → agent: runbook_specialist<br />In: incident_description + category + severity → Out: root_cause, resolution_steps[], remediation_action (typed: RunbookSpecialistOutput)</div>
+</div>
+<div class="flow-step">
+  <div class="step-num">3</div>
+  <div class="step-body"><span class="step-agent">remediation_engineer_step</span> → agent: remediation_engineer<br />In: remediation_action → Out: status, confirmation (typed: RemediationEngineerOutput)</div>
+</div>
+<div class="flow-step">
+  <div class="step-num">4</div>
+  <div class="step-body"><span class="step-agent">summary_specialist_step</span> → agent: summary_specialist<br />In: ticket_id, ticket_url, category, severity, affected_system, root_cause, remediation_action, confirmation → Out: free-text resolution summary</div>
+</div>
+</div>
+</div>
+
+<h2>Knowledge Base</h2>
+
+<div class="kb-card">
+<div class="kb-header">incident_runbooks  <span class="badge b-green">Status: Ready</span></div>
+<div class="kb-body">
+<strong>Spec:</strong> knowledge-bases/incident_runbooks.yaml  ·  <strong>Provider:</strong> Built-in Milvus  ·  <strong>Used by:</strong> runbook_specialist<br />
+<strong>Total size:</strong> ~4.5 KB across 3 documents  ·  <strong>Retrieval limit:</strong> Not configured (platform default)<br /><br />
+<table>
+<thead><tr><th>Document</th><th>Scenario</th><th>Category</th><th>Severity</th><th>Remediation Action</th></tr></thead>
+<tbody>
+<tr><td>network_vpn_runbook.txt</td><td>VPN connection failure</td><td>Network</td><td>High</td><td>VPN gateway service restarted</td></tr>
+<tr><td>scada_application_runbook.txt</td><td>SCADA dashboard down</td><td>Application</td><td>Critical</td><td>SCADA web service restarted</td></tr>
+<tr><td>billing_access_runbook.txt</td><td>Billing system access issue</td><td>Access</td><td>High</td><td>User account unlocked</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2>Connections</h2>
+<p style="font-size:12px;color:#57606a">No connections defined. All tools are mocked for the demo — no external credentials required. For production, an ITSM connection and infrastructure API connection would be needed.</p>
+</div>
+
+
+<div id="antipattern">
+<div class="part-header">Anti-Pattern Assessment (15 Checks)</div>
+
+<table>
+<thead><tr><th>#</th><th>Anti-Pattern</th><th>Status</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Monolithic Mega-Prompt</td><td><span class="badge b-green">✅ Pass</span></td><td>Max 22 lines (first_responder). All 5 agents well below 100-line threshold.</td></tr>
+<tr><td>2</td><td>Agent-as-Business-Process</td><td><span class="badge b-green">✅ Pass</span></td><td>Business process correctly placed in @flow, not agent instructions.</td></tr>
+<tr><td>3</td><td>Invisible State</td><td><span class="badge b-green">✅ Pass</span></td><td>Explicit Pydantic output schemas + map_input wiring. No hidden state.</td></tr>
+<tr><td>4</td><td>All-or-Nothing Autonomy</td><td><span class="badge b-green">✅ Pass</span></td><td>Demo scope. No high-risk autonomous actions.</td></tr>
+<tr><td>5</td><td>As-Is Content Through Model</td><td><span class="badge b-green">✅ Pass</span></td><td>No verbatim legal/regulatory content required.</td></tr>
+<tr><td>6</td><td>Chasing Research Papers</td><td><span class="badge b-green">✅ Pass</span></td><td>Simple, appropriate architecture. Single @flow + specialist agents is a proven pattern.</td></tr>
+<tr><td>7</td><td>Tool Soup</td><td><span class="badge b-green">✅ Pass</span></td><td>Max 1 tool per agent (optimal).</td></tr>
+<tr><td>8</td><td>Tool Data Overload</td><td><span class="badge b-yellow">⚠ Advisory</span></td><td>KB has no top_k limit. Acceptable for 3-doc demo; configure before production scale-up.</td></tr>
+<tr><td>9</td><td>Agent-Washing</td><td><span class="badge b-green">✅ Pass</span></td><td>Each agent has genuine LLM reasoning responsibility (classification, KB search, synthesis).</td></tr>
+<tr><td>10</td><td>Trust Before Verify</td><td><span class="badge b-yellow">⚠ Advisory</span></td><td>No observability/tracing configured. Mock tools lack idempotency/destructiveness docs.</td></tr>
+<tr><td>11</td><td>Happy Path Engineering</td><td><span class="badge b-yellow">⚠ Warning</span></td><td>No KB-miss fallback in runbook_specialist. No flow error handler in coordinator.</td></tr>
+<tr><td>12</td><td>Multi-Agent Chaos</td><td><span class="badge b-green">✅ Pass</span></td><td>Clear roles, no overlap, deterministic orchestration, no shared mutable state.</td></tr>
+<tr><td>13</td><td>Responsiveness Afterthought</td><td><span class="badge b-green">✅ Pass</span></td><td>2-level hierarchy. Sequential flow, no nested planning loops.</td></tr>
+<tr><td>14</td><td>Unbounded Execution Cost</td><td><span class="badge b-green">✅ Pass</span></td><td>Small KB, minimal tools, no recursive loops, no large model calls.</td></tr>
+<tr><td>15</td><td>Demo-Grade in Production</td><td><span class="badge b-red">🔴 Warning</span></td><td>Both Python tools are mocked. Not production-ready without real ITSM/infrastructure integration.</td></tr>
+</tbody>
+</table>
+
+<h2>Top 5 Recommended Improvements</h2>
+<table>
+<thead><tr><th>Priority</th><th>What</th><th>Where</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Add KB-miss fallback to prevent hallucination</td><td>runbook_specialist instructions</td><td>1 line</td></tr>
+<tr><td>2</td><td>Add flow error handler for user recovery</td><td>incident_triage_coordinator instructions</td><td>1 line</td></tr>
+<tr><td>3</td><td>Replace mock tools with real ITSM/infra integrations</td><td>tools/ + connections/</td><td>High (production work)</td></tr>
+<tr><td>4</td><td>Add structured_output schema to summary_specialist</td><td>agents/summary_specialist.yaml</td><td>Medium</td></tr>
+<tr><td>5</td><td>Set KB top_k retrieval limit before scaling runbooks</td><td>knowledge-bases/incident_runbooks.yaml</td><td>Low</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

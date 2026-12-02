@@ -1,0 +1,376 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Incident Triage Agents — Evaluation Report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #fff; margin: 0; padding: 24px; }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .meta { color: #57606a; font-size: 12px; margin-bottom: 24px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 28px 0 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 13px; font-weight: 700; margin: 18px 0 6px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 28px; }
+  .agent-card { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; text-align: center; }
+  .agent-card .agent-name { font-size: 11px; font-weight: 700; color: #1f2328; margin-bottom: 6px; word-break: break-word; }
+  .agent-card .score { font-size: 22px; font-weight: 700; }
+  .agent-card .verdict { font-size: 11px; color: #57606a; margin-top: 2px; }
+  .score-excellent { color: #16a34a; }
+  .score-good { color: #3b82d4; }
+  .score-warn { color: #d97706; }
+  .score-fail { color: #dc2626; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th { background: #f7f8fa; text-align: left; padding: 7px 10px; font-weight: 600; border: 1px solid #e5e7eb; font-size: 12px; }
+  td { padding: 7px 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+  .dim-score { font-weight: 700; }
+  .d5 { color: #16a34a; }
+  .d4 { color: #3b82d4; }
+  .d3 { color: #d97706; }
+  .d2, .d1 { color: #dc2626; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .finding { background: #f7f8fa; border-left: 3px solid #e5e7eb; border-radius: 0 4px 4px 0; padding: 10px 12px; margin-bottom: 10px; }
+  .finding.low { border-left-color: #3b82d4; }
+  .finding.medium { border-left-color: #d97706; }
+  .finding.high { border-left-color: #dc2626; }
+  .finding-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .finding-meta { font-size: 11px; color: #57606a; margin-bottom: 6px; }
+  blockquote { margin: 6px 0; padding: 4px 10px; background: #f7f8fa; border-left: 3px solid #e5e7eb; color: #57606a; font-style: italic; font-size: 12px; }
+  .rec { margin-top: 6px; font-size: 12px; }
+  .rec strong { color: #1f2328; }
+  .section-agent { margin-bottom: 36px; }
+  .agent-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .agent-score-badge { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 6px; padding: 4px 12px; font-size: 18px; font-weight: 700; }
+  .tbl-sm { font-size: 12px; }
+  .pass { color: #16a34a; font-weight: 600; }
+  .warn { color: #d97706; font-weight: 600; }
+  .fail { color: #dc2626; font-weight: 600; }
+  .priority-table td:first-child { width: 32px; text-align: center; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 11px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>IT Incident Triage — Agent Evaluation Report</h1>
+<div class="meta">Evaluated: 2026-11-30  ·  Environment: au-syd-100bcff1  ·  Analysis Mode: Direct Analysis  ·  5 agents evaluated</div>
+
+
+<h2>Overall Scores at a Glance</h2>
+<div class="summary-grid">
+  <div class="agent-card">
+    <div class="agent-name">incident_triage_coordinator</div>
+    <div class="score score-excellent">4.8</div>
+    <div class="verdict">Highly Achievable</div>
+  </div>
+  <div class="agent-card">
+    <div class="agent-name">first_responder</div>
+    <div class="score score-excellent">4.8</div>
+    <div class="verdict">Highly Achievable</div>
+  </div>
+  <div class="agent-card">
+    <div class="agent-name">runbook_specialist</div>
+    <div class="score score-excellent">4.6</div>
+    <div class="verdict">Highly Achievable</div>
+  </div>
+  <div class="agent-card">
+    <div class="agent-name">remediation_engineer</div>
+    <div class="score score-excellent">5.0</div>
+    <div class="verdict">Excellent</div>
+  </div>
+  <div class="agent-card">
+    <div class="agent-name">summary_specialist</div>
+    <div class="score score-excellent">4.6</div>
+    <div class="verdict">Highly Achievable</div>
+  </div>
+</div>
+
+
+<h2>Dimension Scores — All Agents</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Agent</th>
+      <th>D1 Task Understanding</th>
+      <th>D2 Scope</th>
+      <th>D3 Tool Grounding</th>
+      <th>D4 Followability</th>
+      <th>D5 State &amp; Conflict</th>
+      <th>Overall</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>incident_triage_coordinator</strong></td>
+      <td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d4">4</td><td class="dim-score d5">5</td>
+      <td><strong class="d5">4.8</strong></td>
+    </tr>
+    <tr>
+      <td><strong>first_responder</strong></td>
+      <td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d4">4</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td>
+      <td><strong class="d5">4.8</strong></td>
+    </tr>
+    <tr>
+      <td><strong>runbook_specialist</strong></td>
+      <td class="dim-score d5">5</td><td class="dim-score d4">4</td><td class="dim-score d4">4</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td>
+      <td><strong class="d5">4.6</strong></td>
+    </tr>
+    <tr>
+      <td><strong>remediation_engineer</strong></td>
+      <td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td>
+      <td><strong class="d5">5.0</strong></td>
+    </tr>
+    <tr>
+      <td><strong>summary_specialist</strong></td>
+      <td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d5">5</td><td class="dim-score d4">4</td><td class="dim-score d4">4</td>
+      <td><strong class="d5">4.6</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h2>Priority Findings — All Agents</h2>
+<table class="priority-table">
+  <thead><tr><th>#</th><th>Agent</th><th>Severity</th><th>Finding</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>runbook_specialist</td>
+      <td><span class="badge badge-yellow">Medium</span></td>
+      <td>No fallback when KB returns no matching runbook — agent will hallucinate root_cause for out-of-scope incidents</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>incident_triage_coordinator</td>
+      <td><span class="badge badge-yellow">Medium</span></td>
+      <td>No error handling if the orchestration flow returns an error or empty output — user receives no recovery message</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>first_responder</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>No fallback category for ambiguous incident descriptions — forced "choose exactly one" may cause overconfident assignment</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>first_responder</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>Tool parameter count phrasing: "all four fields plus incident description" should read "all five fields"</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>summary_specialist</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>9-field output checklist — LLM may silently omit a field; structured_output would enforce completeness deterministically</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>summary_specialist</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>No guard for empty upstream fields (e.g. empty root_cause from KB miss)</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>runbook_specialist</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>Unbounded KB passage retrieval — no top_k configured; acceptable for 3-doc demo, risk at production scale</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>incident_triage_coordinator</td>
+      <td><span class="badge badge-blue">Low</span></td>
+      <td>"Exactly as provided" constraint is redundant — flow already enforces this via suppress_agent_summarization=True</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h2>Per-Agent Detail</h2>
+
+
+<div class="section-agent">
+  <div class="agent-header">
+    <div>
+      <h3 style="margin:0">remediation_engineer</h3>
+      <div style="font-size:11px;color:#57606a">Tool: execute_remediation_action · 11 instruction lines</div>
+    </div>
+    <div class="agent-score-badge score-excellent">5.0 / 5</div>
+  </div>
+  <table class="tbl-sm">
+    <thead><tr><th>Dimension</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Task Understanding</td><td class="pass">5</td><td>Single, unambiguous task: execute the passed action string and return confirmation.</td></tr>
+      <tr><td>Scope &amp; Applicability</td><td class="pass">5</td><td>Explicit "do not classify, search, or ticket" boundaries.</td></tr>
+      <tr><td>Tool Grounding</td><td class="pass">5</td><td>1 tool, 1 parameter — perfect 1:1 match with instructions.</td></tr>
+      <tr><td>Instruction Followability</td><td class="pass">5</td><td>2-step instructions. No branching, no state, no ambiguity.</td></tr>
+      <tr><td>State &amp; Conflict Manageability</td><td class="pass">5</td><td>No state required. No conflicting rules.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#57606a">No findings. This agent is a template for single-tool, single-responsibility design. No changes recommended.</p>
+</div>
+
+
+<div class="section-agent">
+  <div class="agent-header">
+    <div>
+      <h3 style="margin:0">first_responder</h3>
+      <div style="font-size:11px;color:#57606a">Tool: create_support_ticket · 22 instruction lines</div>
+    </div>
+    <div class="agent-score-badge score-excellent">4.8 / 5</div>
+  </div>
+  <table class="tbl-sm">
+    <thead><tr><th>Dimension</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Task Understanding</td><td class="pass">5</td><td>Classify + ticket. Clear two-part responsibility with explicit severity rubric.</td></tr>
+      <tr><td>Scope &amp; Applicability</td><td class="pass">5</td><td>Category list is exhaustive. Explicit "do not search runbooks" boundary.</td></tr>
+      <tr><td>Tool Grounding</td><td class="warn">4</td><td>Minor: "all four fields plus incident description" should be "all five fields". Non-blocking.</td></tr>
+      <tr><td>Instruction Followability</td><td class="pass">5</td><td>5-step numbered list with concrete severity rubric. Low cognitive load.</td></tr>
+      <tr><td>State &amp; Conflict Manageability</td><td class="pass">5</td><td>No state required. Outputs are deterministic from the tool call.</td></tr>
+    </tbody>
+  </table>
+  <div class="finding low">
+    <div class="finding-title">F1 — Tool Parameter Count Phrasing</div>
+    <div class="finding-meta">Severity: Low · D3 Tool Grounding</div>
+    <blockquote>"Call the create_support_ticket tool with all four fields plus the original incident description"</blockquote>
+    <div class="rec"><strong>Fix:</strong> Reword to "Call create_support_ticket with all five fields: incident_description, category, severity, affected_system, and user_impact."</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F2 — No Fallback for Ambiguous Category</div>
+    <div class="finding-meta">Severity: Low · D2 Scope &amp; Applicability</div>
+    <blockquote>"choose exactly one from: Network, Application, Access, Infrastructure"</blockquote>
+    <div class="rec"><strong>Fix:</strong> Add: "If no category clearly applies, assign 'Infrastructure' and note the ambiguity in user_impact."</div>
+  </div>
+</div>
+
+
+<div class="section-agent">
+  <div class="agent-header">
+    <div>
+      <h3 style="margin:0">incident_triage_coordinator</h3>
+      <div style="font-size:11px;color:#57606a">Tool: incident_triage_orchestration (flow) · 10 instruction lines</div>
+    </div>
+    <div class="agent-score-badge score-excellent">4.8 / 5</div>
+  </div>
+  <table class="tbl-sm">
+    <thead><tr><th>Dimension</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Task Understanding</td><td class="pass">5</td><td>Minimal, correct entry-point logic. Greeting branch is clear.</td></tr>
+      <tr><td>Scope &amp; Applicability</td><td class="warn">4 (5→4)</td><td>No handler if the flow fails or returns empty output.</td></tr>
+      <tr><td>Tool Grounding</td><td class="pass">5</td><td>Flow takes incident_description — exact match with instruction step 2.</td></tr>
+      <tr><td>Instruction Followability</td><td class="warn">4</td><td>"Exactly as provided" constraint is redundant but harmless.</td></tr>
+      <tr><td>State &amp; Conflict Manageability</td><td class="pass">5</td><td>No state required. No conflicting rules.</td></tr>
+    </tbody>
+  </table>
+  <div class="finding medium">
+    <div class="finding-title">F1 — No Flow Error Handler</div>
+    <div class="finding-meta">Severity: Medium · D2 Scope &amp; Applicability</div>
+    <blockquote>"Immediately call the incident_triage_orchestration flow with the user's incident description as the input."</blockquote>
+    <div class="rec"><strong>Fix:</strong> Add: "If the flow returns an error or no output, inform the user that automated triage encountered an issue and advise them to contact the IT helpdesk directly."</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F2 — Redundant "Exactly as Provided" Constraint</div>
+    <div class="finding-meta">Severity: Low · D4 Instruction Followability</div>
+    <blockquote>"Present the full resolution summary returned by the flow to the user, exactly as provided."</blockquote>
+    <div class="rec"><strong>Fix (optional):</strong> Simplify to "The flow will return the resolution summary directly to the user." — the platform already enforces this via suppress_agent_summarization=True on the flow.</div>
+  </div>
+</div>
+
+
+<div class="section-agent">
+  <div class="agent-header">
+    <div>
+      <h3 style="margin:0">runbook_specialist</h3>
+      <div style="font-size:11px;color:#57606a">KB: incident_runbooks (unbounded) · 15 instruction lines</div>
+    </div>
+    <div class="agent-score-badge score-excellent">4.6 / 5</div>
+  </div>
+  <table class="tbl-sm">
+    <thead><tr><th>Dimension</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Task Understanding</td><td class="pass">5</td><td>Single KB lookup → structured 3-field output. Clear.</td></tr>
+      <tr><td>Scope &amp; Applicability</td><td class="warn">4</td><td>No fallback when KB returns no match — will hallucinate for unknown incident types.</td></tr>
+      <tr><td>Tool Grounding</td><td class="warn">4</td><td>KB passage limit is unbounded; acceptable for 3-doc demo but not production-safe.</td></tr>
+      <tr><td>Instruction Followability</td><td class="pass">5</td><td>Simple 2-step lookup. No branching. Explicit field names.</td></tr>
+      <tr><td>State &amp; Conflict Manageability</td><td class="pass">5</td><td>No state required. KB results are deterministic for known incidents.</td></tr>
+    </tbody>
+  </table>
+  <div class="finding medium">
+    <div class="finding-title">F1 — No KB Miss Fallback (highest priority fix)</div>
+    <div class="finding-meta">Severity: Medium · D2 Scope &amp; Applicability</div>
+    <blockquote>"Search the incident_runbooks knowledge base for a runbook matching the incident type, category, and severity."</blockquote>
+    <div class="rec"><strong>Fix:</strong> Add: "If no matching runbook is found, return: root_cause: 'No runbook found for this incident type', resolution_steps: [], remediation_action: 'Manual investigation required'."</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F2 — Unbounded KB Retrieval</div>
+    <div class="finding-meta">Severity: Low · D3 Tool Grounding</div>
+    <div class="rec"><strong>Fix (pre-production):</strong> Set top_k: 3 or equivalent retrieval limit in KB config to bound context consumption.</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F3 — KB Referenced by Hard-Coded Name</div>
+    <div class="finding-meta">Severity: Low · D1 Task Understanding</div>
+    <blockquote>"Search the incident_runbooks knowledge base"</blockquote>
+    <div class="rec"><strong>Fix (optional):</strong> Replace with "Search your knowledge base" — the agent has only one KB attached.</div>
+  </div>
+</div>
+
+
+<div class="section-agent">
+  <div class="agent-header">
+    <div>
+      <h3 style="margin:0">summary_specialist</h3>
+      <div style="font-size:11px;color:#57606a">No tools · 15 instruction lines · 9-field output</div>
+    </div>
+    <div class="agent-score-badge score-excellent">4.6 / 5</div>
+  </div>
+  <table class="tbl-sm">
+    <thead><tr><th>Dimension</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Task Understanding</td><td class="pass">5</td><td>Pure synthesis agent. Clear role and purpose.</td></tr>
+      <tr><td>Scope &amp; Applicability</td><td class="pass">5</td><td>Explicit "do not call tools, do not ask questions" boundary.</td></tr>
+      <tr><td>Tool Grounding</td><td class="pass">5</td><td>No tools required — all data arrives via flow map_input.</td></tr>
+      <tr><td>Instruction Followability</td><td class="warn">4</td><td>9-field checklist risk; "Explanation" field implies original reasoning rather than synthesis.</td></tr>
+      <tr><td>State &amp; Conflict Manageability</td><td class="warn">4</td><td>Upstream dependency: empty root_cause from KB miss will silently produce incomplete output.</td></tr>
+    </tbody>
+  </table>
+  <div class="finding low">
+    <div class="finding-title">F1 — 9-Field Output Checklist Risk</div>
+    <div class="finding-meta">Severity: Low · D4 Instruction Followability</div>
+    <blockquote>"produce a resolution summary that includes ALL of the following, clearly labelled: Ticket ID, Ticket URL, Category, Severity, Affected System, Root Cause, Action Taken, Status, Explanation"</blockquote>
+    <div class="rec"><strong>Fix (production):</strong> Use structured_output with a JSON schema defining all 9 fields. Eliminates silent omission risk entirely.</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F2 — No Guard for Empty Upstream Fields</div>
+    <div class="finding-meta">Severity: Low · D5 State &amp; Conflict Manageability</div>
+    <div class="rec"><strong>Fix:</strong> Add: "If Root Cause or Remediation Action fields are empty or missing, write 'Not available — manual investigation required' for that field."</div>
+  </div>
+  <div class="finding low">
+    <div class="finding-title">F3 — "Explanation" Field Implies Original Reasoning</div>
+    <div class="finding-meta">Severity: Low · D4 Instruction Followability</div>
+    <blockquote>"A plain-language explanation of why the incident was classified as it was and what was done about it."</blockquote>
+    <div class="rec"><strong>Fix:</strong> Reword to "Summarise, based on the fields provided, what category and severity were assigned and what remediation action was taken."</div>
+  </div>
+</div>
+
+
+<h2>Recommended Fixes — Prioritised</h2>
+<table>
+  <thead><tr><th>Priority</th><th>Agent</th><th>Fix</th><th>Effort</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>runbook_specialist</td><td>Add KB miss fallback — prevents hallucination for unknown incidents</td><td>1 line in instructions</td></tr>
+    <tr><td>2</td><td>incident_triage_coordinator</td><td>Add flow error handler — prevents silent failure on flow errors</td><td>1 line in instructions</td></tr>
+    <tr><td>3</td><td>summary_specialist</td><td>Add empty-field guards for root_cause / remediation_action</td><td>1–2 lines in instructions</td></tr>
+    <tr><td>4</td><td>first_responder</td><td>Fix "four fields" → "five fields" wording</td><td>Word change</td></tr>
+    <tr><td>5</td><td>first_responder</td><td>Add default category fallback for ambiguous descriptions</td><td>1 line in instructions</td></tr>
+    <tr><td>6</td><td>summary_specialist</td><td>Use structured_output for 9-field enforcement (production only)</td><td>Medium — schema + re-import</td></tr>
+    <tr><td>7</td><td>runbook_specialist</td><td>Set top_k retrieval limit before production scale-up</td><td>KB config change</td></tr>
+  </tbody>
+</table>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

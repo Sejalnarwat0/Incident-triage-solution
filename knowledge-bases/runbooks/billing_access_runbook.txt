@@ -1,0 +1,35 @@
+RUNBOOK: Billing System Access Issue
+Category: Access
+Severity: High
+
+SYMPTOMS
+- User cannot log in to the billing system
+- User receives "account locked" or "access denied" error
+- Billing system login page loads but authentication fails
+- User is unable to process payments or access billing records
+
+ROOT CAUSE
+The user's account has been locked in the identity management system. This is typically caused by multiple failed login attempts triggering an automatic lockout policy, an expired password, or an administrative action. The account remains locked until an administrator resets or unlocks it.
+
+AFFECTED SYSTEMS
+- Billing System
+- Identity and Access Management (IAM)
+- Payment processing
+
+USER IMPACT
+The affected user cannot access the billing system and is unable to process payments, view invoices, or access billing records. This directly blocks payment operations.
+
+RESOLUTION STEPS
+1. Identify the affected user account in the identity management system.
+2. Confirm the account status shows as locked or disabled.
+3. Review the lockout reason (failed login attempts, expired password, or administrative lock).
+4. Unlock the user account and reset the lockout counter.
+5. If the password has expired, trigger a password reset notification to the user.
+6. Confirm the user can successfully authenticate to the billing system.
+7. Verify the user can access the billing records and payment processing functions.
+
+REMEDIATION ACTION
+User account unlocked
+
+EXPECTED OUTCOME
+User account is unlocked and the user can log in to the billing system. Payment processing is restored. Status: Auto-resolved.
